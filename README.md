@@ -101,7 +101,7 @@ npm run dev
 Frontend runs on **http://localhost:5173** and proxies `/api` calls to the
 backend automatically (see `vite.config.js`).
 
-## Animated 3D Background (Ballpit)
+## Animated 3D Background (GRID-DISTORTION)
 
 Every page now has a subtle animated 3D GRID-physics background (via
 `three.js`), rendered once at the app root (`components/AppBackground.jsx`)
