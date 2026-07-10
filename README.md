@@ -1,7 +1,6 @@
-# PlaceAI — Tamil Nadu Campus Placement Intelligence Platform
+# PlaceAI — Campus Placement Intelligence Platform
 
-Full-stack recruitment/placement platform built specifically around **Tamil
-Nadu's placement ecosystem** — Zoho, Freshworks, TCS Chennai, Cognizant
+Full-stack recruitment/placement platform built specifically around **placement ecosystem** — Zoho, Freshworks, TCS Chennai, Cognizant
 Coimbatore, Infosys Mahindra City, Ashok Leyland, TVS Motor and more, instead
 of generic "Silicon Valley" mockup data. Three portals: Student, Placement
 Officer, and Recruiter, built with **Java Spring Boot + plain JDBC
@@ -22,14 +21,7 @@ API** integration for natural-language AI features only.
 - **AI Resume Hub** — paste resume text, get Gemini skill extraction
 
 **Phase 3 — Professional Polish**
-- **Email notifications** (Spring Mail) — sent on application decision + offer issued. Disabled by default (`app.mail.enabled=false`) until you add real SMTP credentials, so it never crashes without them
-- **PDF offer letters** (iText7) — downloadable from the Recruiter dashboard, generated on demand
 - **Real dashboard analytics** — officer/recruiter stats pull from actual DB aggregates (offer counts, acceptance rate, etc.)
-
-**Phase 4 — DevOps Basics**
-- **Docker Compose** (`docker-compose.yml` at project root) — one command spins up MySQL + backend together
-- **Dockerfile** for the backend (multi-stage build)
-- **JUnit tests** for `ScoringService` — the deterministic scoring logic is unit-tested
 
 ### Known limitations (time-boxed, not done yet)
 - No actual PDF/file resume upload (still paste-text only)
@@ -71,20 +63,8 @@ API** integration for natural-language AI features only.
   switchable live from the UI (palette icon, top right of every page)
 - Recharts for charts/graphs
 - Axios + React Router
-
-## Quick Start with Docker (optional — Phase 4)
-
-If you have Docker installed, you can skip manual MySQL setup entirely:
-```bash
-cd placeai
-docker compose up --build
-```
-This starts MySQL + backend together. Backend will be on `localhost:8080`.
-You still need to run the frontend separately with `npm run dev` (see below).
-Set your `GEMINI_API_KEY` as an environment variable before running, or edit
-`docker-compose.yml` directly.
-
-## Setup (manual / IntelliJ — recommended if you're new to Docker)
+  
+## Setup (manual / IntelliJ)
 
 ### 1. Database
 Install MySQL locally, then just make sure it's running — the app will
@@ -94,7 +74,7 @@ auto-create the `placeai_db` database and tables on first run
 Update credentials in:
 `backend/src/main/resources/application.properties`
 ```properties
-spring.datasource.username=root
+spring.datasource.username=YOUR_MYSQL_USERNAME
 spring.datasource.password=YOUR_MYSQL_PASSWORD
 ```
 
@@ -123,18 +103,13 @@ backend automatically (see `vite.config.js`).
 
 ## Animated 3D Background (Ballpit)
 
-Every page now has a subtle animated 3D ball-physics background (via
+Every page now has a subtle animated 3D GRID-physics background (via
 `three.js`), rendered once at the app root (`components/AppBackground.jsx`)
 so it persists smoothly across page navigation instead of restarting on
-every route change. Ball colors automatically match whichever theme is
+every route change. Grid colors automatically match whichever theme is
 active. It's intentionally kept faint (16% opacity, `pointer-events: none`)
 so it never interferes with reading text or clicking buttons — it's ambient
 decoration, not decoration you interact with.
-
-To adjust the effect, edit `frontend/src/components/AppBackground.jsx`:
-- `count` — number of balls (lower = better performance on weak laptops)
-- `opacity` (in the wrapper `style`) — how visible the effect is
-- `THEME_BALL_COLORS` — color sets per theme
 
 Run `npm install` again after pulling this update — it adds `three` as a
 new dependency.
@@ -189,12 +164,7 @@ placeai/
 | Mock interview feedback | **Gemini** (`GeminiService.mockInterviewFeedback`) |
 | Resume skill extraction | **Gemini** (`GeminiService.analyzeResume`) |
 
-This keeps your core metrics consistent and defensible (important if you're
-presenting this to a professor or interviewer), while still showcasing real
-LLM integration where it adds genuine value.
-
 ## Next Steps / Stretch Ideas
 - WebSocket for live "Match Locked" / "AI Analyzing..." states on drives
 - Apache POI for Excel export, iText for PDF offer letters
-- Docker Compose for one-command backend+MySQL startup
 - Spring Cache for expensive aggregate queries
