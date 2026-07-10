@@ -7,7 +7,7 @@ Officer, and Recruiter, built with **Java Spring Boot + plain JDBC
 (JdbcTemplate)**, **MySQL**, **React + Tailwind**, and selective **Gemini
 API** integration for natural-language AI features only.
 
-## What's Included (Phases 1–4)
+## What's Included (Phases 1–3)
 
 **Phase 1 — Core Apply-to-Hire Loop (real, DB-backed)**
 - Students browse real drives (seeded from DB) and **Apply** — saved to `applications` table
