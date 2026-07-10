@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Baloo+2:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ============================================
+   THEME: "Marina Teal — Night" (default) — Chennai coastline, after dark
+   ============================================ */
+:root,
+[data-theme="marina"] {
+  --color-bg-base: #070f14;
+  --color-bg-panel: #0e1a20;
+  --color-bg-panel2: #142329;
+  --color-brand-primary: #1fc4b0;
+  --color-brand-secondary: #ffb066;
+  --color-brand-accent: #7ea8d8;
+  --color-text-primary: #eaf6f4;
+  --color-text-secondary: #9fb6b1;
+  --color-text-muted: #61807a;
+  --color-success: #34c778;
+  --color-warning: #ffb454;
+  --color-danger: #ff6b6b;
+  --color-border: rgba(255,255,255,0.08);
+}
+
+/* THEME: "Kumkum & Jasmine — Night" — terracotta + turmeric gold on near-black */
+[data-theme="kumkum"] {
+  --color-bg-base: #140b06;
+  --color-bg-panel: #201209;
+  --color-bg-panel2: #2a180d;
+  --color-brand-primary: #ff7a3d;
+  --color-brand-secondary: #ffcd5c;
+  --color-brand-accent: #3fc0ab;
+  --color-text-primary: #fbeee2;
+  --color-text-secondary: #cbb09b;
+  --color-text-muted: #85705f;
+  --color-success: #34c778;
+  --color-warning: #ffcd5c;
+  --color-danger: #ff6b6b;
+  --color-border: rgba(255,255,255,0.08);
+}
+
+/* THEME: "Sandalwood — Night" — warm wood tones on deep charcoal */
+[data-theme="sandalwood"] {
+  --color-bg-base: #120e08;
+  --color-bg-panel: #1c160d;
+  --color-bg-panel2: #251d11;
+  --color-brand-primary: #d99b5c;
+  --color-brand-secondary: #e6b950;
+  --color-brand-accent: #d17573;
+  --color-text-primary: #f3ead9;
+  --color-text-secondary: #bfae95;
+  --color-text-muted: #7c6f5a;
+  --color-success: #34c778;
+  --color-warning: #e6b950;
+  --color-danger: #ff6b6b;
+  --color-border: rgba(255,255,255,0.08);
+}
+
+/* THEME: "Kanchipuram Silk — Night" — vibrant magenta/gold on deep plum-black */
+[data-theme="kanchipuram"] {
+  --color-bg-base: #150910;
+  --color-bg-panel: #200d17;
+  --color-bg-panel2: #2a1220;
+  --color-brand-primary: #ff5c96;
+  --color-brand-secondary: #f0c04a;
+  --color-brand-accent: #6bb0d2;
+  --color-text-primary: #fbe9f1;
+  --color-text-secondary: #cba3b3;
+  --color-text-muted: #85697a;
+  --color-success: #34c778;
+  --color-warning: #f0c04a;
+  --color-danger: #ff5c6b;
+  --color-border: rgba(255,255,255,0.08);
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: 'Inter', sans-serif;
+  background-image:
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--color-brand-secondary) 10%, transparent) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--color-brand-primary) 10%, transparent) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+.font-display { font-family: 'Baloo 2', 'Poppins', sans-serif; }
+
+.panel {
+  background-color: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 1.1rem;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.35);
+}
+
+.panel-hover {
+  transition: all 0.25s ease;
+}
+.panel-hover:hover {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 8px 28px -6px color-mix(in srgb, var(--color-brand-primary) 45%, transparent);
+  transform: translateY(-3px);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-secondary));
+  color: #08110f;
+  font-weight: 600;
+  border-radius: 0.85rem;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 22px -4px color-mix(in srgb, var(--color-brand-primary) 60%, transparent);
+}
+
+.kolam-divider {
+  height: 3px;
+  background-image: repeating-linear-gradient(90deg, var(--color-brand-primary) 0 8px, transparent 8px 14px);
+  opacity: 0.5;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg-base); }
+::-webkit-scrollbar-thumb { background: var(--color-bg-panel2); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-brand-primary); }
