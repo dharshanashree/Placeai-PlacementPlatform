@@ -163,6 +163,12 @@ placeai/
 | Skill-gap coaching tips | **Gemini** (`GeminiService.explainSkillGap`) |
 | Mock interview feedback | **Gemini** (`GeminiService.mockInterviewFeedback`) |
 | Resume skill extraction | **Gemini** (`GeminiService.analyzeResume`) |
+Resume skill extraction	Gemini (GeminiService.analyzeResume)
+
+How I Used AI Coding Tools
+- Used Claude and GitHub Copilot to scaffold and refactor Spring Boot controllers, JdbcTemplate repositories and React pages.
+- Design decision: AI only writes natural-language output. All numeric scores (readiness %, match %, ATS score) are computed by deterministic Java logic in ScoringService, so results stay explainable and testable.
+- I read and tested every generated change before keeping it. Example: [ONE REAL ISSUE the AI got wrong, and how you found and fixed it].
 
 ## Next Steps / Stretch Ideas
 - WebSocket for live "Match Locked" / "AI Analyzing..." states on drives
